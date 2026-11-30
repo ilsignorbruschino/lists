@@ -1,0 +1,65 @@
+---
+layout: default
+---
+{% assign all_lists = site.lists | sort: "code" %}
+<section class="ricerca">
+  <label for="search">Search by code or keyword</label>
+  <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="e.g. L0001, Coxeter, Lehmer">
+  <p class="conteggio" id="count" aria-live="polite">{{ all_lists | size }} lists</p>
+</section>
+
+<div class="tabella">
+  <table class="catalogo">
+    <thead>
+      <tr><th scope="col">Code</th><th scope="col">List</th><th scope="col" class="numero">Length</th></tr>
+    </thead>
+    <tbody id="rows">
+      {% for l in all_lists %}
+      <tr data-search="{{ l.code }} {{ l.title | escape }} {{ l.keywords | join: ' ' | escape }} {{ l.content | strip_html | strip_newlines | escape }}">
+        <td class="codice"><a href="{{ l.url | relative_url }}">{{ l.code }}</a></td>
+        <td>{{ l.title }}</td>
+        <td class="numero">{{ l.length }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+<p class="vuoto" id="empty" hidden>No list matches your search. Try another keyword or a code such as L0001.</p>
+
+<script>
+(function () {
+  var norm = function (s) {
+    return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  };
+  var box = document.getElementById('search');
+  var count = document.getElementById('count');
+  var empty = document.getElementById('empty');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#rows tr'));
+  var total = rows.length;
+  rows.forEach(function (r) { r.text = norm(r.getAttribute('data-search')); });
+
+  function filter() {
+    var words = norm(box.value).split(/\s+/).filter(Boolean);
+    var n = 0;
+    rows.forEach(function (r) {
+      var ok = words.every(function (w) { return r.text.indexOf(w) !== -1; });
+      r.hidden = !ok;
+      if (ok) n++;
+    });
+    if (words.length === 0) {
+      count.textContent = total === 1 ? '1 list' : total + ' lists';
+    } else {
+      count.textContent = n + ' of ' + total + (total === 1 ? ' list' : ' lists');
+    }
+    empty.hidden = n > 0;
+    var url = new URL(window.location.href);
+    if (box.value.trim()) { url.searchParams.set('q', box.value.trim()); } else { url.searchParams.delete('q'); }
+    history.replaceState(null, '', url);
+  }
+
+  var q = new URLSearchParams(window.location.search).get('q');
+  if (q) { box.value = q; }
+  box.addEventListener('input', filter);
+  filter();
+})();
+</script>

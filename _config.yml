@@ -1,0 +1,20 @@
+title: lists
+description: Lists of mathematical objects, each downloadable as a text file.
+url: "https://ilsignorbruschino.github.io"
+baseurl: "/lists"
+lang: en
+
+collections:
+  lists:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: lists
+    values:
+      layout: list
+
+exclude:
+  - README.md
