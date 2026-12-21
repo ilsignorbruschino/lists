@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Lehmer codes of finite Coxeter groups"
+abstract: "A program that finds a Lehmer code of a finite Coxeter group, or proves that none exists, with a SAT solver."
+authors:
+  - family-names: Sentinelli
+    given-names: Paolo
+  - family-names: Zatti
+    given-names: Andrea
+version: 1.0.0
+date-released: 2026-12-21
+keywords:
+  - Coxeter groups
+  - Bruhat order
+  - Lehmer code
+  - SAT solver
+references:
+  - type: article
+    title: "A weak Lehmer code for type F4"
+    authors:
+      - family-names: Sentinelli
+        given-names: Paolo
+      - family-names: Zatti
+        given-names: Andrea
+    year: 2025
+    url: "https://arxiv.org/abs/2509.20981"
+    identifiers:
+      - type: other
+        value: "arXiv:2509.20981"
